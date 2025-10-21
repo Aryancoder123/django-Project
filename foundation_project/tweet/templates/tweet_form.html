@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Twitter
+{% endblock  %}
+
+{% block content %}
+<h2 class = "text-white text-center mt-4">
+    Welcome to My own twitter!
+</h2>
+
+<h2>
+    {% if form.instance.pk %}
+    Edit tweet
+    {% else %}
+    Create tweet
+    {% endif %}
+</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button class="btn btn-warning" type="submit">Submit Tweet</button>
+    <a href="{% url 'tweet_list' %}"> Back to list </a>
+</form>
+{% endblock %}
